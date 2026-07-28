@@ -3,6 +3,9 @@ import {Permission, DatabasesIndexType } from "node-appwrite";
 import {db, questionCollection} from "../name";
 import {databases} from "./config";
 
+import {waitForAttribute} from "./indexHelper";
+
+
 export default async function createQuestionCollections() {
     //create collection
     await databases.createCollection(db, questionCollection, questionCollection, [
@@ -33,8 +36,15 @@ export default async function createQuestionCollections() {
     ]);
     console.log("Question Attribute created successfully");
 
-    //create Indexes
-    // await Promise.all([
-    //     databases.createIndex(db,questionCollection,"title",DatabasesIndexType.Fulltext,["title"]),
-    // ]);
+     // wait for the specific attribute(s) the index depends on
+    await Promise.all([
+        waitForAttribute(db, questionCollection, "title"),
+    ]);
+
+    await Promise.all([
+        databases.createIndex(db, questionCollection, "title", DatabasesIndexType.Fulltext, ["title"]),
+        databases.createIndex(db, questionCollection, "content", DatabasesIndexType.Fulltext, ["content"]),
+    ]);
+    console.log("Question Indexes created successfully");
+
 }
