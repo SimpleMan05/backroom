@@ -1,0 +1,6 @@
+export const db = "main-backroom"
+export const questionCollection = "questions"
+export const answerCollection = "answers"
+export const commentColelction = "comments"
+export const voteCollection = "votes"
+export const questionAttachmentBucket = "question-attachment"
