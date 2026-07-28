@@ -9,7 +9,7 @@ import {databases} from "./config";
 export default async function getOrCreateDB() {
     try{
         await databases.get(db);
-        console.log("Database connected");
+        console.log("Database already connected");
     }catch(error){
         try{
             await databases.create(db, db);
