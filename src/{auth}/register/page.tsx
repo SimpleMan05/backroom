@@ -1,3 +1,4 @@
+"use client";
 import { useAuthStore } from '@/src/store/Auth'
 import React from 'react'
 
@@ -53,7 +54,7 @@ function RegisterPage() {
         }
 
         <form onSubmit={handleSubmit}>
-            
+
         </form>
     </div>
   )

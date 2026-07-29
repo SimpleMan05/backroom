@@ -1,3 +1,4 @@
+"use client";
 import { useRouter } from "next/router"
 import { useAuthStore } from "../store/Auth"
 import React from "react"

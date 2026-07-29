@@ -1,5 +1,7 @@
+"use client";
 import { useAuthStore } from "@/src/store/Auth";
 import React from "react";
+
 
 function LoginPage(){
     const {login} = useAuthStore();
